@@ -14,6 +14,24 @@ class MainApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: true,
       theme: ThemeData(
+        useMaterial3: true,
+        cardTheme: const CardThemeData(
+          color: Colors.white,
+          surfaceTintColor: Colors.transparent,
+        ),
+        fontFamily: 'Poppins',
+        primaryColor: AppColors.primary,
+        dividerColor: Colors.grey,
+        appBarTheme: AppBarThemeData(
+          backgroundColor: Colors.white,
+          centerTitle: false,
+          titleTextStyle: TextStyle(
+            fontFamily: 'Poppins',
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: AppColors.primary,
+          ),
+        ),
         scaffoldBackgroundColor: Colors.white,
         inputDecorationTheme: InputDecorationThemeData(
           border: OutlineInputBorder(
@@ -34,6 +52,17 @@ class MainApp extends StatelessWidget {
             ),
             backgroundColor: AppColors.primary,
             foregroundColor: Colors.white,
+            padding: EdgeInsets.all(20),
+          ),
+        ),
+        outlinedButtonTheme: OutlinedButtonThemeData(
+          style: OutlinedButton.styleFrom(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadiusGeometry.circular(8),
+            ),
+            side: BorderSide(color: AppColors.primary),
+            backgroundColor: Colors.white,
+            foregroundColor: AppColors.primary,
             padding: EdgeInsets.all(20),
           ),
         ),

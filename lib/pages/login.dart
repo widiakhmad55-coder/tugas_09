@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sesi05/colors.dart';
-import 'package:sesi05/pages/profile.dart';
+import 'package:sesi05/pages/main.dart';
 import 'package:sesi05/pages/register.dart';
 
 class LoginPage extends StatefulWidget {
@@ -118,7 +118,7 @@ class _LoginPageState extends State<LoginPage> {
                           if (_formKey.currentState?.validate() == true) {
                             Navigator.push(
                               context,
-                              MaterialPageRoute(builder: (_) => ProfilePage()),
+                              MaterialPageRoute(builder: (_) => MainPage()),
                             );
                           } //else {
                           //print('tidak berhasil');

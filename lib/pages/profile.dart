@@ -13,18 +13,8 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        title: Text(
-          'Profil',
-          style: GoogleFonts.poppins(
-            color: AppColors
-                .primary, // Menggunakan warna dari class AppColors Anda
-            fontSize: 20,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
+      appBar: AppBar(backgroundColor: Colors.white, title: Text('Profil')),
+
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(12),
