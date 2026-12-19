@@ -1,14 +1,25 @@
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 import 'package:sesi05/colors.dart';
 import 'package:sesi05/components/regular_text.dart';
 import 'package:sesi05/components/summary_row.dart';
+import 'package:sesi05/pages/sections/item_checkout_section.dart'; // Sesuaikan dengan path Anda
+import 'package:sesi05/providers/cart_provider.dart';
 
 class CheckoutPage extends StatelessWidget {
   const CheckoutPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final cart = context.watch<CartProvider>();
+    final formattedTotal = NumberFormat.currency(
+      locale: 'id',
+      symbol: 'Rp ',
+      decimalDigits: 0,
+    ).format(cart.totalPrice);
+
     return Scaffold(
       appBar: AppBar(title: Text('Daftar Pesanan')),
       body: SingleChildScrollView(
@@ -34,100 +45,101 @@ class CheckoutPage extends StatelessWidget {
               ],
             ),
             const Divider(height: 12, thickness: 0.5),
+            const ItemCheckoutSection(),
 
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Column(
-                spacing: 12,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  RegularText.semiBold(text: 'Green Brocolli'),
-                  RegularText.semiBold(text: '25.000/pcs'),
-                ],
-              ),
-            ),
+            // Align(
+            //   alignment: Alignment.centerLeft,
+            //   child: Column(
+            //     spacing: 12,
+            //     crossAxisAlignment: CrossAxisAlignment.start,
+            //     children: [
+            //       RegularText.semiBold(text: 'Green Brocolli'),
+            //       RegularText.semiBold(text: '25.000/pcs'),
+            //     ],
+            //   ),
+            // ),
 
-            //const SizedBox(height: 12),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                OutlinedButton(
-                  onPressed: () {},
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.primary,
-                    side: BorderSide(color: AppColors.primary, width: 2),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadiusGeometry.circular(12),
-                    ),
-                    padding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-                  ),
-                  child: Text('+ Catatan'),
-                ),
-                Row(
-                  //mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Container(
-                      width: 106,
-                      height: 36,
-                      decoration: BoxDecoration(
-                        color: Colors.grey.shade100,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          SizedBox(
-                            width: 36,
-                            height: 36,
-                            child: OutlinedButton(
-                              onPressed: () {},
-                              style: OutlinedButton.styleFrom(
-                                padding: EdgeInsets.zero,
-                                backgroundColor: Colors.white,
-                                side: BorderSide(color: AppColors.primary),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadiusGeometry.circular(
-                                    8,
-                                  ),
-                                ),
-                              ),
-                              child: Icon(
-                                Icons.remove,
-                                size: 18,
-                                color: AppColors.primary,
-                              ),
-                            ),
-                          ),
-                          RegularText.semiBold(text: '3'),
-                          SizedBox(
-                            width: 36,
-                            height: 36,
-                            child: OutlinedButton(
-                              onPressed: () {},
-                              style: OutlinedButton.styleFrom(
-                                padding: EdgeInsets.zero,
-                                backgroundColor: Colors.white,
-                                side: BorderSide(color: AppColors.primary),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadiusGeometry.circular(
-                                    8,
-                                  ),
-                                ),
-                              ),
-                              child: Icon(
-                                Icons.add,
-                                size: 18,
-                                color: AppColors.primary,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
+            // //const SizedBox(height: 12),
+            // Row(
+            //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            //   children: [
+            //     OutlinedButton(
+            //       onPressed: () {},
+            //       style: OutlinedButton.styleFrom(
+            //         foregroundColor: AppColors.primary,
+            //         side: BorderSide(color: AppColors.primary, width: 2),
+            //         shape: RoundedRectangleBorder(
+            //           borderRadius: BorderRadiusGeometry.circular(12),
+            //         ),
+            //         padding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+            //       ),
+            //       child: Text('+ Catatan'),
+            //     ),
+            //     Row(
+            //       //mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            //       children: [
+            //         Container(
+            //           width: 106,
+            //           height: 36,
+            //           decoration: BoxDecoration(
+            //             color: Colors.grey.shade100,
+            //             borderRadius: BorderRadius.circular(8),
+            //           ),
+            //           child: Row(
+            //             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            //             children: [
+            //               SizedBox(
+            //                 width: 36,
+            //                 height: 36,
+            //                 child: OutlinedButton(
+            //                   onPressed: () {},
+            //                   style: OutlinedButton.styleFrom(
+            //                     padding: EdgeInsets.zero,
+            //                     backgroundColor: Colors.white,
+            //                     side: BorderSide(color: AppColors.primary),
+            //                     shape: RoundedRectangleBorder(
+            //                       borderRadius: BorderRadiusGeometry.circular(
+            //                         8,
+            //                       ),
+            //                     ),
+            //                   ),
+            //                   child: Icon(
+            //                     Icons.remove,
+            //                     size: 18,
+            //                     color: AppColors.primary,
+            //                   ),
+            //                 ),
+            //               ),
+            //               RegularText.semiBold(text: '3'),
+            //               SizedBox(
+            //                 width: 36,
+            //                 height: 36,
+            //                 child: OutlinedButton(
+            //                   onPressed: () {},
+            //                   style: OutlinedButton.styleFrom(
+            //                     padding: EdgeInsets.zero,
+            //                     backgroundColor: Colors.white,
+            //                     side: BorderSide(color: AppColors.primary),
+            //                     shape: RoundedRectangleBorder(
+            //                       borderRadius: BorderRadiusGeometry.circular(
+            //                         8,
+            //                       ),
+            //                     ),
+            //                   ),
+            //                   child: Icon(
+            //                     Icons.add,
+            //                     size: 18,
+            //                     color: AppColors.primary,
+            //                   ),
+            //                 ),
+            //               ),
+            //             ],
+            //           ),
+            //         ),
+            //       ],
+            //     ),
+            //   ],
+            // ),
             //const SizedBox(height: 12),
             DecoratedBox(
               decoration: BoxDecoration(color: Colors.grey.shade100),
@@ -137,8 +149,11 @@ class CheckoutPage extends StatelessWidget {
             Column(
               spacing: 12,
               children: [
-                SummaryRow(label: 'Jumlah Pesanan', value: '3'),
-                SummaryRow(label: 'Subtotal', value: 'Rp 75.000'),
+                SummaryRow(
+                  label: 'Jumlah Pesanan',
+                  value: '${cart.items.length}',
+                ),
+                SummaryRow(label: 'Subtotal', value: formattedTotal),
                 SummaryRow(label: 'Pajak', value: 'Rp 0'),
                 SummaryRow(label: 'Diskon', value: 'Rp 0'),
                 DottedLine(
@@ -151,7 +166,7 @@ class CheckoutPage extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     RegularText.semiBold(text: 'Estimasi Tagihan'),
-                    RegularText.semiBold(text: 'Rp 75.000'),
+                    RegularText.semiBold(text: formattedTotal),
                   ],
                 ),
               ],

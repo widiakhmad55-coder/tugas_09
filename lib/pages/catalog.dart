@@ -7,7 +7,7 @@ import 'package:sesi05/components/subtitle_text.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:intl/intl.dart';
 import 'package:sesi05/extentions/currency_extensions.dart';
-import 'package:sesi05/pages/cart.dart';
+import 'package:sesi05/pages/checkout.dart';
 import 'package:sesi05/providers/cart_provider.dart';
 
 class CashierPage extends StatefulWidget {
@@ -18,32 +18,31 @@ class CashierPage extends StatefulWidget {
 }
 
 class _CashierPageState extends State<CashierPage> {
-  Map<String, int> quantities = {};
   final searchController = TextEditingController();
 
-  final List<Product> products = [
-    Product(
+  final List<ProductItem> products = [
+    ProductItem(
       id: 'PRD-001',
       imageAsset: 'assets/images/organic_potato.png',
       name: 'Organic Potato',
       price: 21000,
       unit: 'Kg',
     ),
-    Product(
+    ProductItem(
       id: 'PRD-002',
       imageAsset: 'assets/images/fresh_carrot.png',
       name: 'Fresh Carrot',
       price: 15000,
       unit: 'Kg',
     ),
-    Product(
+    ProductItem(
       id: 'PRD-003',
       imageAsset: 'assets/images/red_tomato.png',
       name: 'Red Tomato',
       price: 12000,
       unit: 'Kg',
     ),
-    Product(
+    ProductItem(
       id: 'PRD-004',
       imageAsset: 'assets/images/green_brocolli.png',
       name: 'Green Brocolli',
@@ -160,7 +159,7 @@ class _CashierPageState extends State<CashierPage> {
 
                                         context
                                             .read<CartProvider>()
-                                            .removeFromCart(product);
+                                            .decrementProduct(product.id);
 
                                         // ScaffoldMessenger.of(
                                         //   context,
@@ -190,7 +189,7 @@ class _CashierPageState extends State<CashierPage> {
                                       ),
                                     ),
                                   ),
-                                  RegularText.semiBold(text: '$qty'),
+                                  RegularText.semiBold(text: '${qty.toInt()}'),
                                   SizedBox(
                                     width: 36,
                                     height: 36,
@@ -200,9 +199,9 @@ class _CashierPageState extends State<CashierPage> {
                                         //   quantities[product.id] = qty + 1;
                                         // });
 
-                                        context.read<CartProvider>().addToCart(
-                                          product,
-                                        );
+                                        context
+                                            .read<CartProvider>()
+                                            .incrementProduct(product.id);
                                         // ScaffoldMessenger.of(
                                         //   context,
                                         // ).showSnackBar(
@@ -244,7 +243,7 @@ class _CashierPageState extends State<CashierPage> {
 
                                   //Panggil Provider s aat pertama kali tombol 'Tambah' di klik
                                   context.read<CartProvider>().addToCart(
-                                    product,
+                                    product.toCart(),
                                   );
 
                                   // ScaffoldMessenger.of(context).showSnackBar(
