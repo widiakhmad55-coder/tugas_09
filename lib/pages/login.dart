@@ -5,7 +5,7 @@ import 'package:sesi05/pages/main.dart';
 import 'package:sesi05/pages/register.dart';
 
 class LoginPage extends StatefulWidget {
-  const new({super.key});
+  const LoginPage({super.key});
 
   @override
   State<LoginPage> createState() => _LoginPageState();
@@ -111,7 +111,7 @@ class _LoginPageState extends State<LoginPage> {
                 ),
                 ElevatedButton(
                   onPressed:
-                      (passController.text.isEmpty ||
+                      (emailController.text.isEmpty ||
                           passController.text.isEmpty)
                       ? null
                       : () {
