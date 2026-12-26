@@ -45,7 +45,7 @@ class CartItemModel {
       name: json['name'],
       price: json['price'],
       unit: json['unit'],
-      qty: json['qty']
+      qty: json['qty'],
     );
   }
 }

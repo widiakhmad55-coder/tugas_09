@@ -23,7 +23,13 @@ class TransactionModel {
     };
   }
 
-  factory TransactionModel.fromMap(Map<String,dynamic> map) {
-    return TransactionModel(id: map['id'],createdAt: map['createdAt'], totalAmount: (map['totalAmount'] as num).toDouble(), payAmount: (map['payAmount'] as num).toDouble(), changeAmount: (map['changeAmount']as num).toDouble());
-  };
+  factory TransactionModel.fromMap(Map<String, dynamic> map) {
+    return TransactionModel(
+      id: map['id'],
+      createdAt: map['createdAt'],
+      totalAmount: (map['totalAmount'] as num).toDouble(),
+      payAmount: (map['payAmount'] as num).toDouble(),
+      changeAmount: (map['changeAmount'] as num).toDouble(),
+    );
+  }
 }
